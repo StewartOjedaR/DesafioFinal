@@ -13,17 +13,21 @@ add_executable(GritoCimarron
     main.cpp
     arma.h arma.cpp
     enemigo.h enemigo.cpp
+    escombro.h escombro.cpp
+    fisica.h fisica.cpp
+    hojasprites.h hojasprites.cpp
+    jaula.h jaula.cpp
     juego.h juego.cpp
     jugador.h jugador.cpp
     mejora.h mejora.cpp
     nivel.h nivel.cpp
     objeto.h objeto.cpp
     personaje.h personaje.cpp
+    proyectil.h proyectil.cpp
     puntuacion.h puntuacion.cpp
     rehen.h rehen.cpp
+    trampa.h trampa.cpp
     recursos.qrc
-
-
 )
 
 target_link_libraries(GritoCimarron PRIVATE

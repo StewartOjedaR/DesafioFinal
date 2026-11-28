@@ -1,4 +1,4 @@
-#include "Puntuacion.h"
+#include "puntuacion.h"
 #include <QString>
 
 Puntuacion::Puntuacion(QGraphicsItem* parent)
@@ -19,6 +19,20 @@ void Puntuacion::agregarPuntos(int cantidad) {
     actualizarTexto();
 }
 
+void Puntuacion::agregarPuntosRehen(int recompensas) {
+    agregarPuntos(recompensas);
+}
+
+void Puntuacion::agregarPuntosEnemigo(int puntosEnemigo) {
+    agregarPuntos(puntosEnemigo);
+}
+
+int Puntuacion::calcularBonusFinalNivel(int tiempoRestanteSeg, int vidasRestantes) {
+    int bonus = qMax(0, tiempoRestanteSeg) * 15 + qMax(0, vidasRestantes) * 200;
+    agregarPuntos(bonus);
+    return bonus;
+}
+
 void Puntuacion::reiniciarPuntos() {
     puntosActuales = 0;
     actualizarTexto();
@@ -33,5 +47,7 @@ int Puntuacion::getRecordMaximo() const {
 }
 
 void Puntuacion::actualizarTexto() {
-    setPlainText(QString("Puntos: ") + QString::number(puntosActuales));
+    setPlainText(QString("Puntos: %1 | Récord: %2")
+                     .arg(puntosActuales)
+                     .arg(recordMaximo));
 }

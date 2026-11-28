@@ -6,14 +6,17 @@
 
 class Puntuacion : public QGraphicsTextItem {
 private:
-    int puntosActuales;
-    int recordMaximo;
+    int puntosActuales = 0;
+    int recordMaximo = 0;
 
 public:
     explicit Puntuacion(QGraphicsItem* parent = nullptr);
     virtual ~Puntuacion();
 
     void agregarPuntos(int cantidad);
+    void agregarPuntosRehen(int recompensas);
+    void agregarPuntosEnemigo(int puntosEnemigo);
+    int calcularBonusFinalNivel(int tiempoRestanteSeg, int vidasRestantes);
     void reiniciarPuntos();
 
     int getPuntosActuales() const;
@@ -22,4 +25,5 @@ public:
     void actualizarTexto();
 };
 
-#endif // PUNTUACION_H
+// PUNTUACION_H
+#endif 

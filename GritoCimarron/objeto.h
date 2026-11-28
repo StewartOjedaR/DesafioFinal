@@ -5,7 +5,9 @@
 #include <QGraphicsPixmapItem>
 #include <QString>
 
+// Declara la clase Objeto.
 class Objeto : public QObject, public QGraphicsPixmapItem {
+    // Activa las senales y ranuras de Qt en esta clase.
     Q_OBJECT
     Q_DISABLE_COPY(Objeto)
 
@@ -20,4 +22,5 @@ public:
     virtual void interactuar() = 0;
 };
 
-#endif // OBJETO_H
+// OBJETO_H
+#endif 
